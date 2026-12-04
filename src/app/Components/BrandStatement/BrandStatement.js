@@ -118,10 +118,6 @@ export default function BrandStatement() {
             </div>
           </div>
         </div>
-
-        <Reveal delay={300}>
-          <div className="mt-14 border-t border-black/15 sm:mt-16 md:mt-18 lg:mt-20" />
-        </Reveal>
       </div>
     </section>
   );

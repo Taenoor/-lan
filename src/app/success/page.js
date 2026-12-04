@@ -83,10 +83,7 @@ export default function SuccessPage() {
   }, [clearCart]);
 
   const formatPrice = (amount) =>
-    Number(amount).toLocaleString("en-PK", {
-      style: "currency",
-      currency: order?.currency || "PKR",
-    });
+    `Rs. ${Number(amount).toLocaleString("en-PK")}`;
 
   const isPaid = order?.paymentStatus === "paid";
 

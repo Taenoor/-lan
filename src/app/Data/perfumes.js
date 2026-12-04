@@ -1154,7 +1154,7 @@ const perfumes = [
       base: "Cedar, Vetiver & Amber",
     },
   },
-    {
+  {
     id: "argent",
     name: "Argent",
     category: "unisex",

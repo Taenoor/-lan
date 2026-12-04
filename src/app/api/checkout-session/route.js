@@ -110,7 +110,7 @@ export async function POST(request) {
 
       return {
         price_data: {
-          currency: "usd",
+          currency: "pkr",
           product_data: productData,
           unit_amount: Math.round(price * 100),
         },

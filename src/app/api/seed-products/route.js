@@ -4,6 +4,7 @@ import Product from "@/app/models/Product";
 import perfumes from "@/app/Data/perfumes";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 function parsePrice(price) {
   const normalized = String(price)
@@ -28,7 +29,7 @@ function parsePrice(price) {
 export async function POST() {
   if (process.env.NODE_ENV !== "development") {
     return NextResponse.json(
-      { error: "This endpoint is only available in development." },
+      { success: false, error: "This endpoint is only available in development." },
       { status: 403 }
     );
   }
@@ -38,10 +39,12 @@ export async function POST() {
 
     if (!Array.isArray(perfumes) || perfumes.length === 0) {
       return NextResponse.json(
-        { error: "No perfumes found in the catalog." },
+        { success: false, error: "No perfumes found in the catalog." },
         { status: 400 }
       );
     }
+
+    const productIds = new Set();
 
     const operations = perfumes.map((perfume) => {
       if (
@@ -49,7 +52,35 @@ export async function POST() {
         !perfume.name ||
         !["men", "women", "unisex"].includes(perfume.category)
       ) {
-        throw new Error(`Invalid product data: ${perfume.name || "Unknown"}`);
+        throw new Error(
+          `Invalid product data: ${perfume.name || "Unknown"}`
+        );
+      }
+
+      if (productIds.has(perfume.id)) {
+        throw new Error(`Duplicate product ID: ${perfume.id}`);
+      }
+
+      productIds.add(perfume.id);
+
+      if (
+        !Array.isArray(perfume.images) ||
+        perfume.images.length === 0
+      ) {
+        throw new Error(`Missing images for product: ${perfume.name}`);
+      }
+
+      const invalidImage = perfume.images.find(
+        (image) =>
+          typeof image !== "string" ||
+          !image.startsWith("/products/") ||
+          !image.toLowerCase().endsWith(".webp")
+      );
+
+      if (invalidImage) {
+        throw new Error(
+          `Invalid WebP image path for ${perfume.name}: ${invalidImage}`
+        );
       }
 
       return {
@@ -64,10 +95,11 @@ export async function POST() {
               popularity: Number(perfume.popularity) || 0,
               description: perfume.description,
               shortDescription: perfume.shortDescription || "",
+              longDescription: perfume.longDescription || "",
               price: parsePrice(perfume.price),
-              images: perfume.images || [],
-              scent: perfume.scent,
-              notes: perfume.notes,
+              images: perfume.images,
+              scent: perfume.scent || "",
+              notes: perfume.notes || {},
             },
           },
           upsert: true,
@@ -75,20 +107,27 @@ export async function POST() {
       };
     });
 
-    const result = await Product.bulkWrite(operations);
+    const result = await Product.bulkWrite(operations, {
+      ordered: true,
+    });
 
     return NextResponse.json({
       success: true,
-      message: "Perfumes imported successfully.",
+      message: "Products and WebP image paths synchronized successfully.",
       totalProducts: perfumes.length,
       inserted: result.upsertedCount,
-      updated: result.modifiedCount,
+      modified: result.modifiedCount,
+      matched: result.matchedCount,
+      imageFormat: "webp",
     });
   } catch (error) {
     console.error("Product seeding error:", error);
 
     return NextResponse.json(
-      { error: error.message || "Unable to import perfumes." },
+      {
+        success: false,
+        error: error.message || "Unable to synchronize products.",
+      },
       { status: 500 }
     );
   }
