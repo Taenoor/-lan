@@ -39,21 +39,21 @@ export default function BottleBanner() {
       >
         <source
           media="(max-width: 639px)"
-          srcSet="/advertisment/Collection-Ad-Mobile.png"
+          srcSet="/advertisment/Collection-Ad-Mobile.webp"
         />
 
         <source
           media="(max-width: 1023px)"
-          srcSet="/advertisment/Collection-Ad-Tablet.png"
+          srcSet="/advertisment/Collection-Ad-Tablet.webp"
         />
 
         <source
           media="(max-width: 1440px)"
-          srcSet="/advertisment/Collection-Ad-Laptop.png"
+          srcSet="/advertisment/Collection-Ad-Laptop.webp"
         />
 
         <img
-          src="/advertisment/Collection-Ad.png"
+          src="/advertisment/Collection-Ad.webp"
           alt="Élan Fragrances"
           className="h-full w-full object-cover"
         />

@@ -12,13 +12,13 @@ export default async function AnalyticsPage() {
   const token = cookieStore.get("elan_session")?.value;
 
   if (!token) {
-    redirect("/login");
+    redirect("/account");
   }
 
   const secret = process.env.JWT_SECRET;
 
   if (!secret || secret.length < 32) {
-    redirect("/login");
+    redirect("/account");
   }
 
   let decoded;
@@ -28,7 +28,7 @@ export default async function AnalyticsPage() {
       algorithms: ["HS256"],
     });
   } catch {
-    redirect("/login");
+    redirect("/account");
   }
 
   if (
@@ -36,7 +36,7 @@ export default async function AnalyticsPage() {
     typeof decoded.sub !== "string" ||
     typeof decoded.iat !== "number"
   ) {
-    redirect("/login");
+    redirect("/account");
   }
 
   await connectDB();
@@ -46,14 +46,14 @@ export default async function AnalyticsPage() {
     .lean();
 
   if (!admin || admin.role !== "admin") {
-    redirect("/login");
+    redirect("/account");
   }
 
   if (
     admin.passwordChangedAt &&
     decoded.iat < admin.passwordChangedAt.getTime() / 1000
   ) {
-    redirect("/login");
+    redirect("/account");
   }
 
   return (

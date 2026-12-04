@@ -197,7 +197,7 @@ export default function ProductPage({ params }) {
 
               <div className="mt-8 flex items-center justify-between gap-4">
                 <p className="font-serif text-3xl font-light tracking-wide text-black md:text-4xl">
-                  ${Number(perfume.price).toFixed(0)}
+                  Rs. {Number(perfume.price).toLocaleString("en-PK")}
                 </p>
 
                 <div className="flex items-center gap-4">

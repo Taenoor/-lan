@@ -75,7 +75,7 @@ export default function AboutPage() {
         >
           <div className="relative aspect-[16/9] w-full sm:aspect-[16/8]">
             <Image
-              src="/About/About-Banner.png"
+              src="/About/About-Banner.webp"
               alt="Élan Fragrances"
               fill
               priority
@@ -148,7 +148,7 @@ export default function AboutPage() {
             <Reveal className="w-full">
               <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#e8e3dc]">
                 <Image
-                  src="/About/About.png"
+                  src="/About/About.webp"
                   alt="Dahlia by Élan"
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 90vw, 50vw"
